@@ -46,8 +46,11 @@ const Home = () => {
   return (
     <SafeAreaView>
       <View style={styles.header}>
-        <Text>Home Tab</Text>
-        <Switch value={onlyRead} onValueChange={setOnlyRead} />
+        <Text>Item List</Text>
+        <View style={styles.switchContainer}>
+          <Text style={styles.switchLabel}>Only Read</Text>
+          <Switch value={onlyRead} onValueChange={setOnlyRead} />
+        </View>
       </View>
       {data && (
         <FlatList
@@ -76,6 +79,13 @@ const styles = StyleSheet.create({
   },
   container: {
     padding: 12,
+  },
+  switchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  switchLabel: {
+    marginRight: 8,
   },
   errorContainer: {
     padding: 12,
